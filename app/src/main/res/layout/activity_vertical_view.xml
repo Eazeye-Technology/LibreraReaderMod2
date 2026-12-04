@@ -246,10 +246,11 @@ android:elevation="2dip"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="#0000ff"
         android:layout_marginBottom="0dp"
+        android:background="#FF0000"
         >
-
+<!--android:background="#0000ff"
+        -->
         <FrameLayout
             android:id="@+id/bottomBar"
             android:layout_width="match_parent"

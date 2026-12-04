@@ -32,6 +32,7 @@ import android.os.Handler;
 import android.speech.tts.TextToSpeech.OnInitListener;
 import android.text.Html;
 import android.text.format.DateFormat;
+import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -80,6 +81,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.ViewPager;
 
 import com.artifex.mupdf.fitz.Image;
+import com.dseink.DualScreenConstant;
 import com.dseink.EinkUtils;
 import com.foobnix.StringResponse;
 import com.foobnix.android.utils.Apps;
@@ -6445,92 +6447,232 @@ public class DragingDialogs {
 
     //private static boolean isRightScreen = true;
 
+    public final static boolean USE_BOTTOM_HALF = true;
     public static void updateRightScreen(View anchor) {
-//        if (anchor == null) {
-//            return;
-//        }
         Activity act = null;
         if (anchor.getContext() instanceof VerticalViewActivity) {
             act = ((VerticalViewActivity) anchor.getContext());
         } else if (anchor.getContext() instanceof HorizontalViewActivity) {
             act = ((HorizontalViewActivity) anchor.getContext());
         }
-        boolean isRightScreen_ = EinkUtils.getRightScreen(act);
+        updateRightScreen(act);
+    }
+    public static void updateRightScreen(Activity act) {
+//        if (anchor == null) {
+//            return;
+//        }
+        if (!USE_BOTTOM_HALF) {
+            boolean isRightScreen_ = EinkUtils.getRightScreen(act);
 
-        //FIXME:
-        LinearLayout parentBottom = (LinearLayout) act.findViewById(R.id.parentBottom);
-        parentBottom.post(() -> {
-            boolean isRightScreen = isRightScreen_;
+            //FIXME:
+            LinearLayout parentBottom = (LinearLayout) act.findViewById(R.id.parentBottom);
+            parentBottom.post(() -> {
+                boolean isRightScreen = isRightScreen_;
 
-            View parentBottomLeft = parentBottom.findViewById(R.id.parentBottomLeft);
-            LinearLayout rl_book_menu = (LinearLayout)parentBottom.findViewById(R.id.rl_book_menu);
+                View parentBottomLeft = parentBottom.findViewById(R.id.parentBottomLeft);
+                LinearLayout rl_book_menu = (LinearLayout) parentBottom.findViewById(R.id.rl_book_menu);
 
-            parentBottom.removeAllViews();
-            if (isRightScreen) {
-                rl_book_menu.setGravity(Gravity.RIGHT);
-                rl_book_menu.requestLayout();
+                parentBottom.removeAllViews();
+                if (isRightScreen) {
+                    rl_book_menu.setGravity(Gravity.RIGHT);
+                    rl_book_menu.requestLayout();
 
-                parentBottom.addView(parentBottomLeft);
-                parentBottom.addView(rl_book_menu);
-            } else {
-                rl_book_menu.setGravity(Gravity.LEFT);
-                rl_book_menu.requestLayout();
+                    parentBottom.addView(parentBottomLeft);
+                    parentBottom.addView(rl_book_menu);
+                } else {
+                    rl_book_menu.setGravity(Gravity.LEFT);
+                    rl_book_menu.requestLayout();
 
-                parentBottom.addView(rl_book_menu);
-                parentBottom.addView(parentBottomLeft);
+                    parentBottom.addView(rl_book_menu);
+                    parentBottom.addView(parentBottomLeft);
+                }
+            });
+
+            LinearLayout llTop1 = (LinearLayout) act.findViewById(R.id.llTop1);
+            LinearLayout llTop2 = (LinearLayout) act.findViewById(R.id.llTop2);
+            if (llTop1 != null && llTop2 != null) {
+                llTop1.post(() -> {
+                    boolean isRightScreen = isRightScreen_;
+
+                    RelativeLayout.LayoutParams lp1 = (RelativeLayout.LayoutParams)
+                            llTop1.getLayoutParams();
+                    RelativeLayout.LayoutParams lp2 = (RelativeLayout.LayoutParams)
+                            llTop2.getLayoutParams();
+                    if (isRightScreen) {
+                        lp1.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+                        lp1.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
+                        lp2.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
+                        lp2.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+                    } else {
+                        lp1.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
+                        lp1.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+                        lp2.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+                        lp2.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
+                    }
+                    llTop1.setLayoutParams(lp1);
+                    llTop2.setLayoutParams(lp2);
+                });
             }
-        });
 
-        LinearLayout llTop1 = (LinearLayout) act.findViewById(R.id.llTop1);
-        LinearLayout llTop2 = (LinearLayout) act.findViewById(R.id.llTop2);
-        if (llTop1 != null && llTop2 != null) {
-            llTop1.post(() -> {
-                boolean isRightScreen = isRightScreen_;
+            LinearLayout llTop3 = (LinearLayout) act.findViewById(R.id.llTop3);
+            LinearLayout llTop4 = (LinearLayout) act.findViewById(R.id.llTop4);
+            if (llTop3 != null && llTop4 != null) {
+                llTop3.post(() -> {
+                    boolean isRightScreen = isRightScreen_;
 
-                RelativeLayout.LayoutParams lp1 = (RelativeLayout.LayoutParams)
-                        llTop1.getLayoutParams();
-                RelativeLayout.LayoutParams lp2 = (RelativeLayout.LayoutParams)
-                        llTop2.getLayoutParams();
-                if (isRightScreen) {
-                    lp1.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-                    lp1.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
-                    lp2.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
-                    lp2.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-                } else {
-                    lp1.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
-                    lp1.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-                    lp2.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-                    lp2.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
+                    RelativeLayout.LayoutParams lp3 = (RelativeLayout.LayoutParams)
+                            llTop3.getLayoutParams();
+                    RelativeLayout.LayoutParams lp4 = (RelativeLayout.LayoutParams)
+                            llTop4.getLayoutParams();
+                    if (isRightScreen) {
+                        lp3.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+                        lp3.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
+                        lp4.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
+                        lp4.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+                    } else {
+                        lp3.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
+                        lp3.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+                        lp4.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+                        lp4.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
+                    }
+                    llTop3.setLayoutParams(lp3);
+                    llTop4.setLayoutParams(lp4);
+                });
+            }
+        } else {
+            boolean isRightScreen_ = EinkUtils.getRightScreen(act);
+
+            View actionBar = act.findViewById(R.id.actionBar);
+            View menuLayout = act.findViewById(R.id.menuLayout);
+
+            View bottomBar1 = act.findViewById(R.id.bottomBar1);
+            View buttomBar = act.findViewById(R.id.bottomBar);
+
+            if (EinkUtils.getCurrentScreenPos(act, 0) ==
+                            DualScreenConstant.EXTRA_LAUNCH_SCREEN_PANEL_BOTH) {
+                if (actionBar != null) {
+                    RelativeLayout.LayoutParams lp = (RelativeLayout.LayoutParams) actionBar.getLayoutParams();
+                    if (lp != null) {
+                        DisplayMetrics displayMetrics = new DisplayMetrics();
+                        act.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+                        int screenWidth = displayMetrics.widthPixels;
+                        if (isRightScreen_) {
+                            lp.leftMargin = screenWidth / 2;
+                            lp.rightMargin = 0;
+                        } else {
+                            lp.leftMargin = 0;
+                            lp.rightMargin = screenWidth / 2;
+                        }
+                    }
+                    actionBar.setLayoutParams(lp);
+                } else if (menuLayout != null)  {
+                    RelativeLayout.LayoutParams lp = (RelativeLayout.LayoutParams) menuLayout.getLayoutParams();
+                    if (lp != null) {
+                        DisplayMetrics displayMetrics = new DisplayMetrics();
+                        act.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+                        int screenWidth = displayMetrics.widthPixels;
+                        if (isRightScreen_) {
+                            lp.leftMargin = screenWidth / 2;
+                            lp.rightMargin = 0;
+                        } else {
+                            lp.leftMargin = 0;
+                            lp.rightMargin = screenWidth / 2;
+                        }
+                    }
+                    menuLayout.setLayoutParams(lp);
                 }
-                llTop1.setLayoutParams(lp1);
-                llTop2.setLayoutParams(lp2);
-            });
-        }
 
-        LinearLayout llTop3 = (LinearLayout) act.findViewById(R.id.llTop3);
-        LinearLayout llTop4 = (LinearLayout) act.findViewById(R.id.llTop4);
-        if (llTop3 != null && llTop4 != null) {
-            llTop3.post(() -> {
-                boolean isRightScreen = isRightScreen_;
 
-                RelativeLayout.LayoutParams lp3 = (RelativeLayout.LayoutParams)
-                        llTop3.getLayoutParams();
-                RelativeLayout.LayoutParams lp4 = (RelativeLayout.LayoutParams)
-                        llTop4.getLayoutParams();
-                if (isRightScreen) {
-                    lp3.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-                    lp3.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
-                    lp4.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
-                    lp4.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-                } else {
-                    lp3.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
-                    lp3.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-                    lp4.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-                    lp4.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
+
+                if (bottomBar1 != null) {
+                    RelativeLayout.LayoutParams lp = (RelativeLayout.LayoutParams) bottomBar1.getLayoutParams();
+                    if (lp != null) {
+                        DisplayMetrics displayMetrics = new DisplayMetrics();
+                        act.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+                        int screenWidth = displayMetrics.widthPixels;
+                        if (isRightScreen_) {
+                            lp.leftMargin = screenWidth / 2;
+                            lp.rightMargin = 0;
+                        } else {
+                            lp.leftMargin = 0;
+                            lp.rightMargin = screenWidth / 2;
+                        }
+                    }
+                    bottomBar1.setLayoutParams(lp);
+                } else if (buttomBar != null) {
+                    RelativeLayout.LayoutParams lp = (RelativeLayout.LayoutParams) buttomBar.getLayoutParams();
+                    if (lp != null) {
+                        DisplayMetrics displayMetrics = new DisplayMetrics();
+                        act.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+                        int screenWidth = displayMetrics.widthPixels;
+                        if (isRightScreen_) {
+                            lp.leftMargin = screenWidth / 2;
+                            lp.rightMargin = 0;
+                        } else {
+                            lp.leftMargin = 0;
+                            lp.rightMargin = screenWidth / 2;
+                        }
+                    }
+                    buttomBar.setLayoutParams(lp);
                 }
-                llTop3.setLayoutParams(lp3);
-                llTop4.setLayoutParams(lp4);
-            });
+            } else {
+                if (bottomBar1 != null) {
+                    RelativeLayout.LayoutParams lp = (RelativeLayout.LayoutParams) bottomBar1.getLayoutParams();
+                    if (lp != null) {
+                        lp.leftMargin = 0;
+                        lp.rightMargin = 0;
+                    }
+                    bottomBar1.setLayoutParams(lp);
+                } else if (buttomBar != null) {
+                    RelativeLayout.LayoutParams lp = (RelativeLayout.LayoutParams) buttomBar.getLayoutParams();
+                    if (lp != null) {
+                        lp.leftMargin = 0;
+                        lp.rightMargin = 0;
+                    }
+                    buttomBar.setLayoutParams(lp);
+                }
+            }
+
+
+            //FIXME:
+//            LinearLayout bottomParent = (LinearLayout) act.findViewById(R.id.bottomParent);
+//            View bottomBody = bottomParent.findViewById(R.id.bottomBody);
+//            LinearLayout bottomRight = (LinearLayout) bottomParent.findViewById(R.id.bottomRight);
+//            bottomParent.post(() -> {
+//                boolean isRightScreen = isRightScreen_;
+//
+//
+//                bottomParent.removeAllViews();
+//                if (isRightScreen) {
+//                    bottomParent.addView(bottomRight);
+//                    bottomParent.addView(bottomBody);
+//                } else {
+//                    bottomParent.addView(bottomBody);
+//                    bottomParent.addView(bottomRight);
+//                }
+//            });
+
+            //LinearLayout bottomRight = (LinearLayout) act.findViewById(R.id.bottomRight);
+//            final Activity act_ = act;
+//            if (bottomRight != null && bottomRight != null) {
+//                bottomRight.post(() -> {
+//                    boolean isRightScreen = isRightScreen_;
+//
+//                    LinearLayout.LayoutParams lp1 = (LinearLayout.LayoutParams)
+//                            bottomRight.getLayoutParams();
+//                    if (EinkUtils.getCurrentScreenPos(act_, 0) ==
+//                            DualScreenConstant.EXTRA_LAUNCH_SCREEN_PANEL_BOTH) {
+//                        if (isRightScreen) {
+//                            lp1.weight = 1;
+//                        } else {
+//                            lp1.weight = 1;
+//                        }
+//                    } else {
+//                        lp1.weight = 0;
+//                    }
+//                    bottomRight.setLayoutParams(lp1);
+//                });
+//            }
         }
     }
 }

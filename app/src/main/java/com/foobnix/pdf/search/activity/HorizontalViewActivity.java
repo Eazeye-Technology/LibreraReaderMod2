@@ -21,6 +21,7 @@ import android.os.Looper;
 import android.os.Parcelable;
 import android.text.InputType;
 import android.util.AttributeSet;
+import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.MenuItem;
@@ -3167,14 +3168,7 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
                     }
                 }
 
-                View rl_book_menu = findViewById(R.id.rl_book_menu);
-                if (rl_book_menu != null) {
-                    LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams)rl_book_menu.getLayoutParams();
-                    if (lp != null) {
-                        lp.weight = 1;
-                    }
-                    rl_book_menu.requestLayout();
-                }
+                DragingDialogs.updateRightScreen(this);
             } else {
                 //p.getMenu().add(R.string.one_page)
                 closeDialogs();

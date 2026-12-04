@@ -5,7 +5,9 @@
     android:layout_width="match_parent"
     android:background="#0000ff"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:id="@+id/topBar"
+    >
 
     <!--
 android:background="#0000ff"

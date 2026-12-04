@@ -186,7 +186,11 @@ public abstract class DragingPopup {
                     DisplayMetrics displayMetrics = new DisplayMetrics();
                     act.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
                     int screenWidth = displayMetrics.widthPixels;
-                    AnchorHelper.setXY(anchor, place.x - (int)(screenWidth*0.25), place.y);
+                    if (EinkUtils.getRightScreen(act)) {
+                        AnchorHelper.setXY(anchor, place.x + (int) (screenWidth * 0.25), place.y);
+                    } else {
+                        AnchorHelper.setXY(anchor, place.x - (int) (screenWidth * 0.25), place.y);
+                    }
                 } else {
                     AnchorHelper.setXY(anchor, place.x, place.y);
                 }
@@ -204,7 +208,11 @@ public abstract class DragingPopup {
                     DisplayMetrics displayMetrics = new DisplayMetrics();
                     act.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
                     int screenWidth = displayMetrics.widthPixels;
-                    AnchorHelper.setXY(anchor, Dips.dpToPx(Dips.screenWidthDP() - width) / 2  - (int)(screenWidth*0.25), (Dips.screenHeight() - heigth) / 2);
+                    if (EinkUtils.getRightScreen(act)) {
+                        AnchorHelper.setXY(anchor, Dips.dpToPx(Dips.screenWidthDP() - width) / 2 + (int) (screenWidth * 0.25), (Dips.screenHeight() - heigth) / 2);
+                    } else {
+                        AnchorHelper.setXY(anchor, Dips.dpToPx(Dips.screenWidthDP() - width) / 2 - (int) (screenWidth * 0.25), (Dips.screenHeight() - heigth) / 2);
+                    }
                 } else {
                     AnchorHelper.setXY(anchor, Dips.dpToPx(Dips.screenWidthDP() - width) / 2, (Dips.screenHeight() - heigth) / 2);
                 }

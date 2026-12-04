@@ -253,13 +253,23 @@ public class TintUtil {
     @SuppressLint("NewApi")
     public static void setTintBgSimple(View txtView, int alpha) {
         if (MainTabs2.USE_NEW_UI) {
-            ColorDrawable colorDrawable = new ColorDrawable(0xFFF1EDEC);
-            colorDrawable.setAlpha(255);
-            if (Build.VERSION.SDK_INT >= 16) {
-                txtView.setBackground(colorDrawable.getCurrent());
-            } else {
-                txtView.setBackgroundDrawable(colorDrawable);
-            }
+//            if (txtView.getId() == R.id.bottomBar1) {
+//                ColorDrawable colorDrawable = new ColorDrawable(0x00F1EDEC);
+//                colorDrawable.setAlpha(0);
+//                if (Build.VERSION.SDK_INT >= 16) {
+//                    txtView.setBackground(colorDrawable.getCurrent());
+//                } else {
+//                    txtView.setBackgroundDrawable(colorDrawable);
+//                }
+//            } else {
+                ColorDrawable colorDrawable = new ColorDrawable(0xFFF1EDEC);
+                colorDrawable.setAlpha(255);
+                if (Build.VERSION.SDK_INT >= 16) {
+                    txtView.setBackground(colorDrawable.getCurrent());
+                } else {
+                    txtView.setBackgroundDrawable(colorDrawable);
+                }
+//            }
         } else {
             ColorDrawable colorDrawable = new ColorDrawable(color);
             colorDrawable.setAlpha(alpha);
